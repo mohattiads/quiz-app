@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <h1>Puan Tablosu</h1>
+    <p class="muted">Puan yerine sadece “doğru sayısı” tutulur.</p>
+
+    {% if rows %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Oyuncu</th>
+            <th>Doğru</th>
+            <th>Toplam</th>
+            <th>Tarih</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r["player_name"] }}</td>
+              <td>{{ r["correct"] }}</td>
+              <td>{{ r["total"] }}</td>
+              <td class="muted">{{ r["played_at"] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Henüz kayıt yok.</p>
+    {% endif %}
+
+    <div class="spacer"></div>
+
+    <form method="post" action="{{ url_for('reset') }}" class="reset">
+      <label class="label" for="reset_token">Sıfırlama anahtarı</label>
+      <input class="input" id="reset_token" name="reset_token" placeholder="reset yazarak sıfırlayabilirsiniz" />
+      <button class="btn danger" style="margin-top: 15px" type="submit">Puan Tablosunu Sıfırla</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card center">
+    <h1>Hazır olun!</h1>
+    <p class="muted">{{ player_name }}</p>
+    <form method="post" action="{{ url_for('begin') }}">
+      <button class="btn primary" type="submit">Başla</button>
+    </form>
+  </section>
+{% endblock %}

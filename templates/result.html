@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card center">
+    <h1>Sonuç</h1>
+    <p class="big">Doğru sayınız: <strong>{{ correct }}</strong> / {{ total }}</p>
+
+    <form method="post" action="{{ url_for('save') }}">
+      <button class="btn primary" type="submit">Kaydet ve Bitir</button>
+    </form>
+
+    <div class="spacer"></div>
+<div style="margin-top: 15px">
+
+    <a class="btn"   href="{{ url_for('home') }}">Kaydetmeden Çık</a>
+
+</div>
+  </section>
+{% endblock %}

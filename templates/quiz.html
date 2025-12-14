@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="row">
+      <div>
+        <h1>Soru</h1>
+        <p class="muted">{{ player_name }}</p>
+      </div>
+    </div>
+
+    <div class="question">
+      {{ question }}
+    </div>
+
+    <form method="post" action="{{ url_for('answer') }}" class="options">
+      {% for key, text in options.items() %}
+        <label class="option">
+          <input type="radio" name="choice" value="{{ key }}" required />
+          <span class="optkey">{{ key }}</span>
+          <span class="opttext">{{ text }}</span>
+        </label>
+      {% endfor %}
+      <button class="btn primary" type="submit">Onayla</button>
+    </form>
+  </section>
+{% endblock %}

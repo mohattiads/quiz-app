@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <h1>Oyuncu Girişi</h1>
+    <p>Oyuncu adını yazın ve başlatın.</p>
+    <form method="post" action="{{ url_for('start') }}" class="form">
+      <label class="label" for="player_name">Oyuncu Adı</label>
+      <input class="input" id="player_name" name="player_name" placeholder="Örn: Ayşe" autocomplete="off" required />
+      <button class="btn primary" style="margin-top: 15px"jtype="submit">Başlat</button>
+    </form>
+    <div class="hint">
+      <!-- <p>Sorular karışık gelebilir. Soru numarası gösterilmez.</p> -->
+    </div>
+  </section>
+{% endblock %}
